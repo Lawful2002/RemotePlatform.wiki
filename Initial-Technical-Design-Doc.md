@@ -21,7 +21,7 @@ VMs with GPU support.
 APIs to create machines using external requests
 
 ## **Assumptions**
-The only major assumption is that it is possible to programatically create and manage VMs on a device based on requests send through the fronend.
+The only major assumption is that it is possible to programatically create and manage VMs on a device based on requests send through the frontend.
 
 ## **High Level Solution**
 The application consists of a web based interface that the user use to select their VM configuration of choice and interact with the VM either by using the terminal or a GUI. The frontend service would be responsible for logial processing related to the frontend (eg. selection of a VM, configuration etc.) and would pass this information on to the service backend that acts as an intermediator between the frontend and the actual VM creation engine. This service creates configuration files for the VM that will then be executed by the VM creation engine to create the requested VM. This VM would then be embedded into the frontend.
