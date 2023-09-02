@@ -15,10 +15,10 @@ The solution should be able to provide the users a simple to understand and navi
 * **VM Creation Engine** : Handles the actual creation and management of machines, called by the service backend
 
 ## **Non Goals**
-Creation of long lived machines and machines that are accessible outside of the platform (eg. via SSH, or VNC). 
-VMs which can access the internet.
-VMs with GPU support.
-APIs to create machines using external requests
+* Creation of long lived machines and machines that are accessible outside of the platform (eg. via SSH, or VNC). 
+* VMs which can access the internet.
+* VMs with GPU support.
+* APIs to create machines using external requests.
 
 ## **Assumptions**
 The only major assumption is that it is possible to programatically create and manage VMs on a device based on requests send through the frontend.
