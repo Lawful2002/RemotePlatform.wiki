@@ -31,3 +31,47 @@ The frontend would be a React (possibly Next.js) based web application that woul
 ### **High level architecural diagram**
 ![image](https://github.com/Lawful2002/RemotePlatform/assets/73544247/803fbf31-4cd5-49f0-930e-0a05f3848cd7)
 
+### Basic Flow
+* The user selects the device configuration from the web interface (or alternatively uploads a Dockerfile).
+* This request is then sent to the Service Backend that either creates a Dockerfile based on the selected machine configuration or if the user uploaded a Dockerfile, the uploaded file is sanitized and edited accordingly.
+* Once a configuration is finalized, the service backend then sends a procedure call to the Machine Creation Engine, which uses a machine manager to create a docker instance based on the requested configuration, after which this machine will be embedded into the frontend via the service backend.
+* If the user exists the web page, the component destructor should trigger the service backend to request the termination of the instance of the machine.
+
+## Architectural decisions
+### Tech Stack
+#### <u>Decision 1: React for the frontend</u>
+Alternative(s) considered: Angular, Vue
+<table>
+<tr><th></th><th>React</th><th>Angular</th><th>Vue</th></tr>
+<tr><th>Performance</th><td>Fastest first contentful paint and speed index</td><td>Second fastest first contentful paint and speed index</td><td>Slowest first contentful paint and speed index</td></tr>
+<tr><th>Bundle Size</th><td>Second smallest bundle size</td><td>Largest bundle size</td><td>Smallest bundle size</td></tr>
+<tr><th>Demand</th><td>Highest Industry Demand</td><td>Lowest Industry Demand</td><td>Second Largest Industry Demand</td></tr>
+<tr><th>Scalibilty</th><td>High</td><td>High</td><td>Low</td></tr>
+</table>
+
+Based on the above factors along with the low complexity of the frontend using **React** for the frontend seems like the best option.
+
+#### <u>Decision 2: Node (Typescript) for the service backend</u>
+Alternative(s) considered: Django (Python), Springboot (Java)
+* Given that Node is highly scalable, good for event driven applications and generally has a smaller development time compared to Django and Spring, using Node for the service backend seems like the best option. Also considering that the service backend only ever calls the machine creation engine and doesn't need to make system calls or perform any significant computations, using Django and Spring is not necessary.
+
+#### <u>Decision 3: Golang for the machine creation engine</u>
+Alternative(s) considered: Python
+* As the Machine Creation Engine is primarily a scripting based server that makes system calls to create and manage machines, Golang seems to be the option for this service given its high performace compared to Python. Also Go features great support for RPC and protocol buffers which makes it the ideal candidate for this application, as the Machine Creation Engine communicates with the service engine using RPC (gRPC).
+
+#### <u>Decision 4: Apache Guacamole for machine embedding</u>
+Alternative(s) considered: Myrtille
+* Myrtille is similar to Guacamole in that it's an RDP client running through an HTTP(s) gateway. However, unlike Guacamole, it is more specifically intended for Windows as it uses the IIS and the . NET (C#) framework. Also Guacamole being a more mature solution, makes it the best option for this project.
+
+
+### Platform
+#### <u>Decision 1: Docker for machine creation</u>
+Alternative(s) considered: IaaS solutions (Azure, AWS)
+* While it is possible to programmatically possible to create and manage VMs using IaaS solutions like Azure and AWS, Docker is chosen for this application, even though IaaS solutions would be better in terms of availabilty and scalibilty, simply because of the ease of programming a Docker based solution and the high price of maintaining an IaaS solution for a small experimental project such as this one. 
+
+## Future Scope
+* Add functionality to automatically find and terminate idle machines.
+* Migrate the machine creation from a Docker based solution to IaaS solutions like Azure and AWS.
+* Create a routine to automatically clear least used Docker images from the machine creation host.
+* Add a system to restrict the Docker images that can be used in the custom Dockerfiles created/uploaded by the users.
+* Create and expose an API endpoint to allow users to create machines that can be accessed outside of the web application through SSH.
