@@ -71,6 +71,7 @@ Alternative(s) considered: IaaS solutions (Azure, AWS)
 
 ## Future Scope
 * Add functionality to automatically find and terminate idle machines.
+* Add a mandatory sign-in option and track machine hours used by a particular account and enforce monthly limits (subscription based service).
 * Migrate the machine creation from a Docker based solution to IaaS solutions like Azure and AWS.
 * Create a routine to automatically clear least used Docker images from the machine creation host.
 * Add a system to restrict the Docker images that can be used in the custom Dockerfiles created/uploaded by the users.
